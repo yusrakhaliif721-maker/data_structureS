@@ -1,0 +1,102 @@
+# Restaurant Order Management System
+
+## Project Description
+The **Restaurant Order Management System** is a simple Java console application that manages restaurant food orders using the **Queue** data structure.
+
+Orders are handled in **FIFO (First In, First Out)** order. This means the first order added to the queue is the first order processed.
+
+## Project Structure
+
+```text
+Restaurant/
+└── restaurantsystem/
+    ├── Order.java
+    ├── OrderQueue.java
+    ├── RestaurantOrderSystem.java
+    └── screenshot/
+        └── Screenshot 2026-12-13 085212.png
+```
+
+## Main Features
+
+- Add a new customer order to the queue.
+- Display all orders waiting to be processed.
+- View the first order in the queue.
+- Process (remove) the first order.
+- Display the number of remaining orders.
+
+## Java Classes
+
+### 1. `Order.java`
+Defines an order and stores its information:
+
+- `ID` — order identification number.
+- `customerName` — customer's name.
+- `foodName` — ordered food.
+- `price` — price of the food.
+
+The constructor initializes the order details, and `toString()` formats an order for display.
+
+### 2. `OrderQueue.java`
+Manages orders using Java's `Queue` interface and `LinkedList` implementation.
+
+| Method | Purpose |
+|---|---|
+| `addorder(Order order)` | Adds an order to the queue. |
+| `processOrder()` | Removes and returns the first order. |
+| `firstOrder()` | Returns the first order without removing it. |
+| `totalOders()` | Returns the number of orders in the queue. |
+| `displayOders()` | Displays all orders, or `NO ORDERS` if the queue is empty. |
+
+### 3. `RestaurantOrderSystem.java`
+Contains the application entry point and demonstrates the queue operations with three sample orders.
+
+## Data Structure Used: Queue
+
+A **Queue** follows the FIFO principle:
+
+- **Add / Enqueue:** insert an order at the end.
+- **Poll / Dequeue:** remove the first order.
+- **Peek:** view the first order without removing it.
+
+## Requirements
+
+- Java Development Kit (JDK)
+- A Java IDE such as IntelliJ IDEA, Eclipse, or NetBeans, or a terminal.
+
+## How to Run
+
+1. Open the project in your Java IDE.
+2. Make sure the three Java files are in the `restaurantsystem` package.
+3. In `RestaurantOrderSystem.java`, make the main method a valid Java entry point:
+
+   ```java
+   public static void main(String[] args) {
+   ```
+
+4. Run `RestaurantOrderSystem`.
+
+To run from a terminal, compile the files from the directory containing the `restaurantsystem` folder:
+
+```bash
+javac restaurantsystem/*.java
+java restaurantsystem.RestaurantOrderSystem
+```
+
+## Sample Orders
+
+The program adds these example orders:
+
+| Order ID | Customer | Food | Price |
+|---:|---|---|---:|
+| 101 | yusra | pizza | $8 |
+| 102 | mohamed | shuwermo | $5 |
+| 103 | sumayo | paasto | $7 |
+
+The program displays the orders, shows the first order, processes that first order, and then displays the number of orders remaining.
+
+## Notes
+
+- The current source code uses `static void main(String[] args)`. Change it to `public static void main(String[] args)` so Java can launch the application normally.
+- In `Order.java`, change each `"/n"` to `"\n"` if you want line breaks in the printed order details.
+- The method names `totalOders()` and `displayOders()` are kept as they appear in the supplied source code.
